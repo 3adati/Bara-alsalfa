@@ -1,0 +1,141 @@
+/* ===== الإصدار 2: تحسينات التصميم (يُحمَّل بعد game.css ويحافظ على ما قبله) ===== */
+:root{--r-sm:12px;--r-md:16px;--r-lg:22px;--ok:#7be0a0;--bad:#ff8b92}
+.center{text-align:center}
+.btn-lg{padding:17px 18px;font-size:20px}
+
+/* ---------- الرئيسية ---------- */
+.home-content>*{animation:fadeUp .6s cubic-bezier(.2,.8,.2,1) both}
+.home-content>*:nth-child(1){animation-delay:.05s}.home-content>*:nth-child(2){animation-delay:.12s}
+.home-content>*:nth-child(3){animation-delay:.2s}.home-content>*:nth-child(4){animation-delay:.26s}
+.home-content>*:nth-child(5){animation-delay:.32s}.home-content>*:nth-child(6){animation-delay:.4s}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.logo{text-shadow:0 4px 30px rgba(217,178,95,.25)}
+.last-chip{margin:-8px 0 16px;padding:8px 12px;border-radius:var(--r-sm);background:rgba(255,255,255,.04);border:1px solid var(--line);color:var(--muted);font-size:13px;line-height:1.6}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+.tile{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 4px;border-radius:var(--r-md);background:var(--card);border:1px solid var(--line);
+  font-size:13px;font-weight:700;color:var(--text);transition:transform .12s,border-color .2s}
+.tile:active{transform:scale(.96)}.tile:hover{border-color:rgba(217,178,95,.5)}
+.tile svg{width:24px;height:24px;stroke:var(--gold2);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.stats-card .stat b{font-size:18px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* ---------- إعداد اللاعبين ---------- */
+.setup-panel{padding-bottom:290px}
+.player-list{gap:10px}
+.player-list li{animation:none;padding:8px 10px 8px 12px;border-radius:var(--r-md);background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.03));border:1px solid var(--line)}
+.player-list li.enter{animation:pop .3s cubic-bezier(.2,.9,.3,1.3) both}
+.player-list li.leaving{animation:leave .22s ease forwards}
+@keyframes leave{to{opacity:0;transform:translateX(-24px) scale(.96);height:0;margin:0;padding-block:0}}
+.pnum{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:rgba(217,178,95,.15);color:var(--gold2);font-size:12px;font-weight:800;flex:none}
+.avbtn{width:46px;height:46px;border-radius:50%;border:1px solid rgba(217,178,95,.5);background:rgba(11,16,32,.55);font-size:26px;flex:none;display:grid;place-items:center}
+.player-list .rm{width:40px;height:40px;border-radius:50%;font-size:16px}
+.empty-state{display:flex;flex-direction:column;align-items:center;gap:6px;padding:26px 16px;text-align:center;border-radius:var(--r-lg);border:1px dashed var(--line);background:rgba(255,255,255,.02)}
+.empty-state .es-ic{font-size:40px}.empty-state p{margin:0}
+.fld-text{flex:1;min-width:0}.fld-text label{font-weight:700}
+.field .hint{font-size:13px;margin-top:2px;line-height:1.5}
+.stepper .icon-btn:disabled{opacity:.35}
+.bottom-bar.stack{display:flex;flex-direction:column;gap:10px;position:sticky}
+.start-reason{margin:0;min-height:1.3em;text-align:center;font-size:14px;color:var(--bad)}
+.start-reason.ok{color:var(--ok)}
+.add-row{display:flex;gap:8px}
+.avatar-pop{position:absolute;bottom:100%;inset-inline:14px;margin-bottom:6px;padding:12px;border-radius:var(--r-lg);background:rgba(18,25,54,.96);border:1px solid var(--gold);
+  box-shadow:0 -10px 40px rgba(0,0,0,.5);backdrop-filter:blur(10px);animation:pop .2s ease both}
+.avatar-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;color:var(--gold2)}
+.avatar-grid-inner{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.avatar-grid-inner button{aspect-ratio:1;border-radius:12px;border:2px solid transparent;background:rgba(255,255,255,.04);font-size:26px;position:relative}
+.avatar-grid-inner button.sel{border-color:var(--gold);background:rgba(217,178,95,.15)}
+.avatar-grid-inner button:disabled{opacity:.25}
+
+/* ---------- قلب البطاقة ---------- */
+.flip{width:100%;max-width:340px;height:300px;perspective:1100px;cursor:pointer;outline:none}
+.flip:focus-visible{outline:2px solid var(--gold);outline-offset:6px;border-radius:var(--r-lg)}
+.flip-inner{position:relative;width:100%;height:100%;transition:transform .75s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.flip.flipped .flip-inner{transform:rotateY(180deg)}
+.flip-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:24px}
+.flip-back{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;
+  background:radial-gradient(circle at 50% 30%,#1d2a63,#0c1230 75%);border:2px solid var(--gold);box-shadow:0 10px 40px rgba(0,0,0,.5),0 0 40px rgba(217,178,95,.12)}
+.back-ring{width:110px;height:110px;border-radius:50%;border:2px solid var(--gold);display:grid;place-items:center;box-shadow:inset 0 0 30px rgba(217,178,95,.15)}
+.back-ring span{font-size:64px;font-weight:800;color:var(--gold2);line-height:1}
+.back-text{color:var(--muted);font-size:15px}
+.flip-front.secret-card{transform:rotateY(180deg);min-height:0;animation:none;max-width:none}
+.flip-front.secret-card.out{animation:eerie 3.2s ease-in-out infinite}
+
+/* ---------- تقدم التلميحات ---------- */
+.pbar{width:100%;max-width:340px;height:6px;border-radius:6px;background:rgba(255,255,255,.08);overflow:hidden}
+.pbar span{display:block;height:100%;width:0;border-radius:6px;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .5s ease}
+.turn-track{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:340px}
+.tp{position:relative;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:21px;background:rgba(255,255,255,.05);border:2px solid transparent;opacity:.45;transition:all .3s}
+.tp.cur{opacity:1;border-color:var(--gold);box-shadow:0 0 18px rgba(217,178,95,.45);transform:scale(1.15)}
+.tp.done{opacity:.9;border-color:rgba(123,224,160,.5)}
+.tp.done::after{content:"✓";position:absolute;bottom:-4px;inset-inline-end:-4px;width:16px;height:16px;border-radius:50%;background:var(--ok);color:#06210f;font-size:11px;font-weight:800;display:grid;place-items:center}
+.timer{border:1px solid var(--line);border-radius:99px;padding:6px 22px;font-family:inherit;color:var(--gold2);--p:1;
+  background:linear-gradient(to left,rgba(217,178,95,.22) calc(var(--p)*100%),rgba(255,255,255,.04) 0)}
+.timer.low{color:var(--bad);background:linear-gradient(to left,rgba(255,107,115,.25) calc(var(--p)*100%),rgba(255,255,255,.04) 0)}
+.timer.paused{opacity:.7}
+
+/* ---------- نتيجة التصويت ---------- */
+.bar{width:0;transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.bar-row .bar-n{opacity:0;transition:opacity .3s}
+.bar-row.in .bar-n{opacity:1}
+.bar-row.top{border:1px solid var(--gold)}.bar-row.top .bar{background:rgba(217,178,95,.32)}
+.bar-row.top .bar-name::after{content:" • الأكثر اتهاماً";color:var(--gold2);font-size:12px}
+
+/* ---------- شاشة النتيجة ---------- */
+.word-card{text-align:center;padding:18px 14px;border-radius:var(--r-lg);background:linear-gradient(160deg,#16275e,#0d1636);border:1.5px solid var(--gold);box-shadow:0 0 36px rgba(217,178,95,.12);animation:fadeUp .5s .1s both}
+.wc-label{color:var(--muted);font-size:13px}.wc-word{font-size:36px;font-weight:800;color:var(--gold2);line-height:1.3;margin:2px 0}.wc-cat{color:var(--muted);font-size:14px}
+.info-box{animation:fadeUp .5s .18s both}
+.info-box .row{padding:4px 0;display:flex;gap:8px;align-items:center}
+.info-box .caught{color:var(--ok)}.info-box .escaped{color:var(--bad)}
+.score-list li{animation:fadeUp .4s calc(var(--i,0)*70ms + .25s) both}
+.score-list .role{font-size:16px}
+.delta{min-width:38px;text-align:center;padding:2px 8px;border-radius:99px;font-weight:800;font-size:14px;background:rgba(255,255,255,.07);color:var(--muted)}
+.delta.up{background:rgba(123,224,160,.15);color:var(--ok)}
+.score-list .total{min-width:30px;text-align:center;font-weight:800;color:var(--gold2)}
+.score-list li.star{border-color:var(--gold);background:rgba(217,178,95,.08)}
+
+/* ---------- الإحصائيات ---------- */
+.stat-grid,.hl-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.stat-tile,.hl-card{display:flex;flex-direction:column;align-items:center;gap:2px;padding:14px 8px;border-radius:var(--r-md);background:var(--card);border:1px solid var(--line);text-align:center}
+.st-l,.hl-l{color:var(--muted);font-size:13px}.st-v{font-size:24px;color:var(--gold2)}.st-s{color:var(--muted);font-size:12px;min-height:1em}
+.hl-ic{font-size:26px}.hl-n{font-size:17px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hl-s{color:var(--muted);font-size:12px}
+.lb-list,.hist-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.lb-row{padding:10px 12px;border-radius:var(--r-md);background:var(--card);border:1px solid var(--line)}
+.lb-top{display:flex;align-items:center;gap:10px}.lb-top .nm{flex:1;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lb-top .rank{width:28px;text-align:center}.lb-top .pts{color:var(--gold2);font-weight:800;font-size:14px}
+.lb-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip-s{font-size:12px;padding:3px 9px;border-radius:99px;background:rgba(255,255,255,.06);color:var(--muted)}
+.hist-item{padding:10px 12px;border-radius:var(--r-md);background:var(--card);border:1px solid var(--line);border-inline-start:4px solid var(--gold)}
+.hist-item.lose{border-inline-start-color:#ff6b73}
+.hi-top{display:flex;align-items:baseline;gap:8px}.hi-top b{font-size:17px}.hi-cat{color:var(--muted);font-size:12px;flex:1}.hi-date{color:var(--muted);font-size:12px}
+.hi-res{font-size:14px;margin-top:4px}.hi-sub{color:var(--muted);font-size:12px;margin-top:2px}
+
+/* ---------- الكلمات: بحث ومستويات ---------- */
+.searchbar{display:flex;gap:8px;padding:8px 18px 0;align-items:center}
+.searchbar .txt{flex:1;min-width:0}
+.cat-card .lv{display:flex;gap:8px;font-size:11px;margin-top:4px;color:var(--muted)}
+.cat-card .lv i{font-style:normal;display:inline-flex;align-items:center;gap:3px}
+.cat-card .lv i::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.cat-card .lv .e{color:#7be0a0}.cat-card .lv .m{color:var(--gold2)}.cat-card .lv .h{color:#ff8b92}
+.group-row{display:flex;align-items:center;justify-content:space-between;margin:10px 0 -2px}
+.group-row .group-title{margin:0}
+.link-btn{border:0;background:transparent;color:var(--muted);font-size:13px;padding:6px 4px;text-decoration:underline}
+.cat-note{font-size:11px;color:var(--gold2)}
+.word-list .wcat{font-size:11px;color:var(--muted)}
+.result-head{color:var(--muted);font-size:14px;margin:0}
+
+/* ---- word library v2 ---- */
+.group-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px}
+.lv-dots{display:flex;gap:4px;justify-content:center;margin-top:4px}
+.lvd{font-style:normal;font-size:.68rem;min-width:20px;padding:1px 5px;border-radius:9px;background:rgba(255,255,255,.08);color:var(--text,#eee)}
+.lvd.easy{color:#7ee0a0}.lvd.medium{color:#f0c96a}.lvd.hard{color:#ff8a8a}
+
+/* إصلاح: زر الإضافة كان يتمدد بعرض 100% ويعصر حقل الاسم إلى 30px */
+.bottom-bar .add-row .btn{width:auto;flex:none;white-space:nowrap}
+.add-row input{width:100%;min-width:0}
+.add-row .avatar-pick{flex:none}
+
+/* بطاقة التثبيت */
+.install-card{display:flex;align-items:center;gap:12px;padding:12px;border-radius:16px;margin-bottom:14px;
+  background:linear-gradient(160deg,rgba(217,178,95,.2),rgba(255,255,255,.04));border:1px solid rgba(217,178,95,.5)}
+.install-card .ic{font-size:30px}.install-card .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.install-card .tx span{font-size:13px;color:var(--muted);line-height:1.5}
+.install-card .btn{flex:none;width:auto}

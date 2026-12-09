@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1020">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="برا السالفة">
+<title>برا السالفة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/animations.css">
+<link rel="stylesheet" href="css/game.css">
+<link rel="stylesheet" href="css/v2.css">
+<link rel="stylesheet" href="css/modes.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+<div id="loader" class="loader" aria-live="polite">
+  <div class="loader-mark">؟</div>
+  <div class="loader-title">برا السالفة</div>
+  <div class="loader-bar"><span></span></div>
+</div>
+
+<div class="atmos" aria-hidden="true"></div>
+<main id="app">
+
+  <!-- الرئيسية -->
+  <section class="screen active" id="screen-home" aria-label="الرئيسية">
+    <div class="hero" aria-hidden="true">
+      <div class="hero-half hero-blue"></div>
+      <div class="hero-half hero-red"></div>
+      <div class="hero-emblem"><span>؟</span></div>
+    </div>
+
+    <div class="home-content">
+      <h1 class="logo">برا <em>السالفة</em></h1>
+      <p class="tagline">اكتشف من يخفي السالفة… قبل أن يكتشفك</p>
+
+      <div class="stats-card" id="home-stats"></div>
+      <div class="last-chip" id="home-last" hidden></div>
+
+      <div class="btn-stack">
+        <button class="btn btn-gold" id="resume-btn" hidden></button>
+        <button class="btn btn-primary btn-lg" data-go="local-setup">ابدأ اللعب</button>
+      </div>
+
+      <nav class="tiles" aria-label="روابط ثانوية">
+        <button class="tile" data-go="words"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>الكلمات</span></button>
+        <button class="tile" data-go="stats"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg><span>الإحصائيات</span></button>
+        <button class="tile" data-go="howto"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.2a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01"/></svg><span>كيف تلعب</span></button>
+        <button class="tile" data-go="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg><span>الإعدادات</span></button>
+      </nav>
+    </div>
+  </section>
+
+  <!-- إعداد اللعب المحلي -->
+  <section class="screen" id="screen-modes" aria-label="اختر طريقة اللعب">
+    <header class="topbar">
+      <button class="icon-btn" data-back aria-label="رجوع">→</button>
+      <h2>اختر طريقة اللعب</h2>
+      <span class="topbar-count" id="modes-count"></span>
+    </header>
+    <div class="panel"><div class="mode-grid" id="modes-list"></div></div>
+  </section>
+
+  <section class="screen" id="screen-mode-config" aria-label="إعدادات الوضع">
+    <header class="topbar">
+      <button class="icon-btn" data-back aria-label="رجوع">→</button>
+      <h2 id="mc-title">إعدادات الوضع</h2>
+      <span></span>
+    </header>
+    <div class="panel" id="mc-body" style="flex:1"></div>
+    <footer class="bottom-bar stack">
+      <p class="start-reason" id="mc-reason"></p>
+      <button class="btn btn-primary" id="mc-start">ابدأ الجولة</button>
+    </footer>
+  </section>
+
+  <section class="screen" id="screen-local-setup" aria-label="إعداد اللاعبين">
+    <header class="topbar">
+      <button class="icon-btn" data-back aria-label="رجوع">→</button>
+      <h2>إعداد اللاعبين</h2>
+      <span class="topbar-count" id="player-count">0 من 12</span>
+    </header>
+
+    <div class="panel setup-panel">
+      <p class="hint center">من 3 إلى 12 لاعباً • اضغط على صورة اللاعب لتغييرها</p>
+
+      <ul class="player-list" id="player-list"></ul>
+      <div class="empty-state" id="players-empty">
+        <div class="es-ic">👥</div><b>لا يوجد لاعبون بعد</b>
+        <p class="hint">اكتب اسماً في الأسفل واضغط «إضافة». تحتاجون 3 لاعبين على الأقل.</p>
+      </div>
+
+      <div class="field out-field">
+        <div class="fld-text"><label>عدد الخارجين عن السالفة</label><div class="hint" id="out-hint"></div></div>
+        <div class="stepper">
+          <button type="button" class="icon-btn sm" id="out-minus" aria-label="إنقاص">−</button>
+          <output id="outsiders">1</output>
+          <button type="button" class="icon-btn sm" id="out-plus" aria-label="زيادة">+</button>
+        </div>
+      </div>
+
+      <div class="field mode-field">
+        <div class="fld-text"><div class="hint">طريقة اللعب</div><div id="mode-summary" class="summary"></div></div>
+        <button class="btn btn-ghost btn-sm" data-go="modes">تغيير</button>
+      </div>
+
+      <div class="field words-field">
+        <div class="fld-text"><div class="hint">الكلمات والتصنيفات</div><div id="words-summary" class="summary"></div></div>
+        <button class="btn btn-ghost btn-sm" data-go="words">تغيير</button>
+      </div>
+    </div>
+
+    <footer class="bottom-bar stack">
+      <div class="avatar-pop" id="avatar-grid" hidden>
+        <div class="avatar-head"><b id="avatar-title">اختر صورة</b><button type="button" class="mini" id="avatar-close" aria-label="إغلاق">✕</button></div>
+        <div class="avatar-grid-inner" id="avatar-grid-inner"></div>
+      </div>
+      <div id="add-player-form" class="add-row">
+        <button type="button" class="avatar-pick" id="avatar-pick" aria-label="اختيار الصورة الرمزية">🦊</button>
+        <input id="player-name" type="text" autocomplete="off" enterkeyhint="done" maxlength="20" placeholder="اسم اللاعب" aria-label="اسم اللاعب">
+        <button class="btn btn-gold btn-sm" type="button" id="add-player-btn">إضافة</button>
+      </div>
+      <p class="start-reason" id="start-reason"></p>
+      <button class="btn btn-primary" id="start-local" disabled>ابدأ الجولة</button>
+    </footer>
+  </section>
+
+  <section class="screen" id="screen-stats" aria-label="الإحصائيات">
+    <header class="topbar">
+      <button class="icon-btn" data-back aria-label="رجوع">→</button>
+      <h2>الإحصائيات والسجل</h2>
+      <span></span>
+    </header>
+    <div class="panel" id="stats-body"></div>
+  </section>
+
+  <!-- كيفية اللعب -->
+  <section class="screen" id="screen-howto" aria-label="كيفية اللعب">
+    <header class="topbar">
+      <button class="icon-btn" data-back aria-label="رجوع">→</button>
+      <h2>كيفية اللعب</h2>
+      <span></span>
+    </header>
+    <div class="panel howto">
+      <ol>
+        <li><b>توزيع الأدوار:</b> يحصل الجميع على كلمة سرية واحدة، ما عدا لاعب لا يعرفها: هو «برا السالفة».</li>
+        <li><b>الأسئلة:</b> يتبادل اللاعبون الأسئلة والتلميحات دون ذكر الكلمة صراحة.</li>
+        <li><b>التصويت:</b> يصوّت كل لاعب لمن يشك أنه خارج السالفة.</li>
+        <li><b>الكشف:</b> إن اكتُشف الخارج عن السالفة تُتاح له فرصة أخيرة لتخمين الكلمة.</li>
+        <li><b>النقاط:</b> تُحتسب النقاط حسب النتيجة، وتُحفظ إحصائياتك على جهازك.</li>
+      </ol>
+      <button class="btn btn-ghost" id="replay-onboarding">إعادة الشرح التفاعلي</button>
+      <p class="hint">نصيحة: كن دقيقاً بما يكفي لإقناع الآخرين، وغامضاً بما يكفي لئلا يعرف الخارج الكلمة.</p>
+    </div>
+  </section>
+
+  <!-- الإعدادات -->
+  <section class="screen" id="screen-settings" aria-label="الإعدادات">
+    <header class="topbar">
+      <button class="icon-btn" data-back aria-label="رجوع">→</button>
+      <h2>الإعدادات</h2>
+      <span></span>
+    </header>
+    <div class="panel">
+      <div class="install-card" id="install-card">
+        <div class="ic">📲</div>
+        <div class="tx"><b>ثبّت اللعبة كتطبيق</b><span id="install-note">تعمل بلا إنترنت وتفتح بأيقونة على الشاشة.</span></div>
+        <button class="btn btn-gold btn-sm" type="button" id="install-btn">تثبيت</button>
+      </div>
+      <label class="row-setting"><span>كتم كل الأصوات</span><input type="checkbox" id="set-mute" class="switch"></label>
+      <label class="row-setting"><span>موسيقى الخلفية الغامضة</span><input type="checkbox" id="set-ambient" class="switch"></label>
+      <div class="row-setting"><span>مستوى الصوت</span><input type="range" id="set-volume" class="range" min="0" max="100" step="5" aria-label="مستوى الصوت"></div>
+      <label class="row-setting"><span>تقليل الحركة والمؤثرات</span><input type="checkbox" id="set-reduce" class="switch"></label>
+      <label class="row-setting"><span>مؤقت المناقشة</span><input type="checkbox" id="set-timer" class="switch"></label>
+      <div class="row-setting" id="timer-row" hidden>
+        <span>مدة المؤقت (دقائق)</span>
+        <div class="stepper">
+          <button type="button" class="icon-btn sm" id="timer-minus" aria-label="إنقاص">−</button>
+          <output id="timer-min">5</output>
+          <button type="button" class="icon-btn sm" id="timer-plus" aria-label="زيادة">+</button>
+        </div>
+      </div>
+      <h3 class="sec-title">نظام النقاط</h3>
+      <div id="scoring-box" class="panel-inner"></div>
+      <button class="btn btn-ghost danger" id="reset-data">مسح جميع البيانات المحفوظة</button>
+    </div>
+  </section>
+
+  <!-- الكلمات والتصنيفات -->
+  <section class="screen" id="screen-words" aria-label="الكلمات والتصنيفات">
+    <header class="topbar">
+      <button class="icon-btn" data-back aria-label="رجوع">→</button>
+      <h2>الكلمات والتصنيفات</h2>
+      <span></span>
+    </header>
+    <div class="tabs" id="wm-tabs">
+      <button type="button" data-tab="cats" class="on">التصنيفات</button>
+      <button type="button" data-tab="words">الكلمات</button>
+      <button type="button" data-tab="sets">مجموعاتي</button>
+    </div>
+    <div class="searchbar" id="wm-searchbar">
+      <input id="wm-search" class="txt" type="search" autocomplete="off" placeholder="ابحث عن كلمة أو تصنيف…" aria-label="بحث">
+      <button type="button" class="mini" id="wm-search-clear" aria-label="مسح البحث" hidden>✕</button>
+    </div>
+    <div class="panel" id="wm-body"></div>
+  </section>
+
+  <!-- ===== شاشات اللعب المحلي ===== -->
+  <section class="screen" id="screen-g-handover">
+    <div class="center-stack">
+      <div class="ho-round" id="g-ho-round"></div>
+      <div class="ho-title">سلّم الجهاز إلى</div>
+      <div class="big-avatar" id="g-ho-av"></div>
+      <h2 id="g-ho-name"></h2>
+      <p class="hint" id="g-ho-note"></p>
+      <div class="ho-progress" id="g-ho-progress"></div>
+    </div>
+    <footer class="bottom-bar"><button class="btn btn-primary" id="g-ho-btn"></button></footer>
+  </section>
+
+  <section class="screen" id="screen-g-card">
+    <div class="center-stack">
+      <div class="cat-chip" id="g-card-cat" hidden></div>
+      <div class="flip" id="g-flip" role="button" tabindex="0" aria-label="اضغط لقلب البطاقة">
+        <div class="flip-inner">
+          <div class="flip-face flip-back" aria-hidden="true"><div class="back-ring"><span>؟</span></div><div class="back-text">اضغط لقلب البطاقة</div></div>
+          <div class="flip-face flip-front secret-card" id="g-card-box"></div>
+        </div>
+      </div>
+      <p class="hint center" id="g-card-hint"></p>
+    </div>
+    <footer class="bottom-bar"><button class="btn btn-gold" id="g-card-hide" disabled>أخفِ البطاقة وسلّم الجهاز</button></footer>
+  </section>
+
+  <section class="screen" id="screen-g-play">
+    <div class="center-stack">
+      <div class="cat-chip" id="g-play-cat"></div>
+      <div class="ho-progress" id="g-play-step"></div>
+      <div class="pbar" aria-hidden="true"><span id="g-play-bar"></span></div>
+      <div class="turn-track" id="g-play-track" aria-label="ترتيب اللاعبين"></div>
+      <div class="ask-card" id="g-play-card">
+        <div class="ask-side"><div class="big-avatar sm" id="g-ask-from-av"></div><b id="g-ask-from"></b></div>
+        <div class="ask-verb">يسأل</div>
+        <div class="ask-side"><div class="big-avatar sm" id="g-ask-to-av"></div><b id="g-ask-to"></b></div>
+      </div>
+      <div class="rule-banner" id="g-play-rules" hidden></div>
+      <p class="hint">اسأل سؤالاً عن الكلمة دون أن تذكرها، ويجيب الآخر بتلميح.</p>
+      <button type="button" class="timer" id="g-timer" hidden aria-label="إيقاف أو متابعة المؤقت"></button>
+    </div>
+    <footer class="bottom-bar"><div class="two-btns">
+      <button class="btn btn-ghost" id="g-play-skip">إلى التصويت</button>
+      <button class="btn btn-primary" id="g-play-btn">السؤال التالي</button>
+    </div></footer>
+  </section>
+
+  <section class="screen" id="screen-g-choice">
+    <div class="center-stack">
+      <div class="big-avatar">💬</div>
+      <h2>انتهت الأسئلة المرتبة</h2>
+      <p class="hint">هل يريد أحد أن يسأل لاعباً من اختياره؟ أم تنتقلون إلى التصويت؟</p>
+      <button type="button" class="timer" id="g-choice-timer" hidden aria-label="إيقاف أو متابعة المؤقت"></button>
+    </div>
+    <footer class="bottom-bar"><div class="two-btns">
+      <button class="btn btn-ghost" id="g-choice-vote">بدء التصويت</button>
+      <button class="btn btn-gold" id="g-choice-free">أسئلة حرة</button>
+    </div></footer>
+  </section>
+
+  <section class="screen" id="screen-g-free">
+    <div class="center-stack">
+      <div class="ho-progress" id="g-free-step"></div>
+      <div id="g-free-head" class="free-head"></div>
+      <p class="hint" id="g-free-hint"></p>
+      <div class="vote-list" id="g-free-list"></div>
+      <button type="button" class="timer" id="g-free-timer" hidden aria-label="إيقاف أو متابعة المؤقت"></button>
+    </div>
+    <footer class="bottom-bar"><div class="two-btns">
+      <button class="btn btn-ghost" id="g-free-end">إلى التصويت</button>
+      <button class="btn btn-primary" id="g-free-next" hidden>تم، التالي</button>
+    </div></footer>
+  </section>
+
+  <section class="screen" id="screen-g-vote">
+    <div class="center-stack">
+      <h2 id="g-vote-title"></h2>
+      <p class="hint" id="g-vote-hint">من تظن أنه برا السالفة؟ اختر لاعباً واحداً.</p>
+      <div class="vote-extra" id="g-vote-extra" hidden></div>
+      <div class="vote-list" id="g-vote-list"></div>
+      <button type="button" class="opt toggle" id="g-vote-toggle" hidden aria-pressed="false"></button>
+    </div>
+    <footer class="bottom-bar"><button class="btn btn-gold" id="g-vote-confirm" disabled>تأكيد التصويت</button></footer>
+  </section>
+
+  <section class="screen" id="screen-g-reveal">
+    <div class="panel" style="flex:1">
+      <h2 id="g-rv-title" style="text-align:center;margin:8px 0"></h2>
+      <div id="g-rv-body"></div>
+      <p class="hint" id="g-rv-note" style="text-align:center"></p>
+      <div class="reveal-box" id="g-rv-reveal" hidden></div>
+    </div>
+    <footer class="bottom-bar"><button class="btn btn-primary" id="g-rv-btn"></button></footer>
+  </section>
+
+  <section class="screen" id="screen-g-guess">
+    <div class="center-stack" id="g-gs-form">
+      <div class="cat-chip" id="g-gs-cat"></div>
+      <h2 id="g-gs-title"></h2>
+      <p class="hint" id="g-gs-hint">عندك فرصة أخيرة: خمّن الكلمة السرية.</p>
+      <input class="guess-input" id="g-gs-input" type="text" autocomplete="off" maxlength="30" placeholder="اكتب الكلمة" aria-label="تخمين الكلمة">
+      <button class="btn btn-gold" type="button" id="g-gs-btn" style="width:100%;max-width:340px">تأكيد التخمين</button>
+    </div>
+  </section>
+
+  <section class="screen" id="screen-g-notice">
+    <div class="center-stack">
+      <div class="big-avatar" id="g-nt-icon"></div>
+      <h2 id="g-nt-title"></h2>
+      <div class="notice-lines" id="g-nt-lines"></div>
+    </div>
+    <footer class="bottom-bar"><button class="btn btn-primary" id="g-nt-btn">متابعة</button></footer>
+  </section>
+
+  <section class="screen" id="screen-g-five">
+    <div class="center-stack">
+      <div class="ho-progress" id="g-fv-step"></div>
+      <div class="pbar" aria-hidden="true"><span id="g-fv-bar"></span></div>
+      <div class="ask-card" id="g-fv-card">
+        <div class="ask-side"><div class="big-avatar sm" id="g-fv-from-av"></div><b id="g-fv-from"></b></div>
+        <div class="ask-verb">يسأل</div>
+        <div class="ask-side"><div class="big-avatar sm" id="g-fv-to-av"></div><b id="g-fv-to"></b></div>
+      </div>
+      <div class="five-ring" id="g-fv-ring"><span id="g-fv-num">5</span></div>
+      <p class="hint" id="g-fv-hint"></p>
+      <div class="five-banner" id="g-fv-banner" hidden></div>
+    </div>
+    <footer class="bottom-bar"><button class="btn btn-primary" id="g-fv-btn">ابدأ العدّ</button></footer>
+  </section>
+
+  <section class="screen" id="screen-g-champ">
+    <div class="panel" style="flex:1">
+      <div class="champ-crown" id="g-ch-crown">👑</div>
+      <h2 class="champ-title" id="g-ch-title"></h2>
+      <div class="champ-name" id="g-ch-name"></div>
+      <ul class="score-list" id="g-ch-board"></ul>
+      <h3 class="sec-title">الألقاب</h3>
+      <div class="titles" id="g-ch-titles"></div>
+    </div>
+    <footer class="bottom-bar"><div class="two-btns">
+      <button class="btn btn-ghost" id="g-ch-end">الرئيسية</button>
+      <button class="btn btn-primary" id="g-ch-again">بطولة جديدة</button>
+    </div></footer>
+  </section>
+
+  <section class="screen" id="screen-g-result">
+    <div class="panel" style="flex:1">
+      <div class="round-chip" id="g-rs-round" hidden></div>
+      <div class="banner" id="g-rs-banner"></div>
+      <div class="word-card" id="g-rs-word"></div>
+      <div class="info-box" id="g-rs-info"></div>
+      <h3 class="sec-title">النقاط والترتيب</h3>
+      <ul class="score-list" id="g-rs-board"></ul>
+    </div>
+    <footer class="bottom-bar"><div class="two-btns">
+      <button class="btn btn-ghost" id="g-rs-end">إنهاء</button>
+      <button class="btn btn-primary" id="g-rs-next">جولة جديدة</button>
+    </div></footer>
+  </section>
+</main>
+
+<div id="onboarding" class="onboarding" hidden role="dialog" aria-label="شرح اللعبة">
+  <div class="ob-card">
+    <button class="ob-skip" id="ob-skip">تخطي</button>
+    <div class="ob-icon" id="ob-icon"></div>
+    <h2 id="ob-title"></h2>
+    <p id="ob-text"></p>
+    <div class="ob-dots" id="ob-dots"></div>
+    <button class="btn btn-primary" id="ob-next"></button>
+  </div>
+</div>
+
+<div id="mode-badge" class="mode-badge" hidden></div>
+
+<div id="sheet" class="onboarding" hidden role="dialog" aria-modal="true">
+  <div class="ob-card sheet-card">
+    <div class="sheet-ic" id="sheet-ic"></div>
+    <h2 id="sheet-title"></h2>
+    <ol class="sheet-rules" id="sheet-rules"></ol>
+    <button class="btn btn-gold" id="sheet-ok" type="button">فهمت</button>
+  </div>
+</div>
+
+<div id="modal" class="onboarding" hidden role="dialog" aria-modal="true">
+  <div class="ob-card">
+    <p id="modal-msg" style="min-height:0;font-size:18px"></p>
+    <input id="modal-input" class="guess-input" type="text" maxlength="30" autocomplete="off" hidden>
+    <div class="two-btns">
+      <button class="btn btn-ghost" id="modal-cancel" type="button">إلغاء</button>
+      <button class="btn btn-gold" id="modal-ok" type="button">موافق</button>
+    </div>
+  </div>
+</div>
+
+<div id="fx" class="fx" hidden aria-live="polite">
+  <div class="fx-fog"></div>
+  <div class="fx-spot"></div>
+  <div class="fx-text" id="fx-text"></div>
+  <div class="fx-face" id="fx-face"></div>
+  <div class="fx-name" id="fx-name"></div>
+  <div class="fx-sub" id="fx-sub"></div>
+  <div class="fx-flash" id="fx-flash"></div>
+  <button class="fx-skip" id="fx-skip" type="button">تخطي</button>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="js/storage.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/word-library.js"></script>
+<script src="js/scoring.js"></script>
+<script src="js/stats.js"></script>
+<script src="js/mode-data.js"></script>
+<script src="js/modes.js"></script>
+<script src="js/voting.js"></script>
+<script src="js/game-engine.js"></script>
+<script src="js/navigation.js"></script>
+<script src="js/local-game.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/word-manager.js"></script>
+<script src="js/effects.js"></script>
+<script src="js/onboarding.js"></script>
+<script src="js/install.js"></script>
+<script src="js/app.js"></script>
+<script>
+/* تسجيل خدمة التخزين (يعمل فقط عند النشر على رابط https) */
+if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js').then(reg => {
+      reg.addEventListener('updatefound', () => {
+        const nw = reg.installing; if (!nw) return;
+        nw.addEventListener('statechange', () => { if (nw.state === 'installed' && navigator.serviceWorker.controller && window.toast) toast('تم تحديث اللعبة — سيظهر التحديث عند فتحها مجدداً'); });
+      });
+    }).catch(() => {});
+  });
+}
+</script>
+</body>
+</html>
